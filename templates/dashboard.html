@@ -1,0 +1,217 @@
+{% comment %} {% load custom_filters %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2e2e2e; /* Ash black color background */
+            color: #f1f1f1; /* Light text color for contrast */
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #3a3a3a; /* Slightly lighter ash black for the container */
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #555555;
+        }
+
+        th {
+            background-color: #4a4a4a;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-button {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Your Uploaded Files</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Audio File</th>
+                    <th>Download DOCX</th>
+                    <th>Transcription</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in user_files %}
+                    <tr>
+                        <td>
+                            {{ file.file.name|basename }}
+                            <audio controls>
+                                <source src="{{ file.file.url }}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </td>
+                        <td><a href="{% url 'download_docx' file.pdf.name %}">Download DOCX</a></td>
+                        <td class="transcription">{{ file.transcription|linebreaks }}</td>
+                        <td>{{ file.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'fileupload' %}" class="back-button">Back to Upload</a>
+    </div>
+</body>
+</html>   {% endcomment %}
+{% load custom_filters %}
+<!DOCTYPE html>
+<hl latmng="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2e2e2e; /* Ash black color background */
+            color: #f1f1f1; /* Light text color for contrast */
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #3a3a3a; /* Slightly lighter ash black for the container */
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #555555;
+        }
+
+        th {
+            background-color: #4a4a4a;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-button {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <h2>Your Uploaded Files</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Audio File</th>
+                    <th>Download DOCX</th>
+                    <th>Download Transcription</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in user_files %}
+                    <tr>
+                        <td>
+                            {{ file.file.name|basename }}
+                            <audio controls>
+                                <source src="{{ file.file.url }}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </td>
+                        <td><a href="{{ file.pdf.url }}">Download DOCX</a></td>
+                        <td><a href="{{ file.transcription.url }}">Download Transcription</a></td>
+                        <td>{{ file.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'fileupload' %}" class="back-button">Back to Upload</a>
+    </div>
+</body>
+</html>

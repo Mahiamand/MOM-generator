@@ -11,25 +11,35 @@ https://docs.djangoproject.com/en/3.0/ref/settings/
 """
 
 import os
-
-# Build paths inside the project like this: os.path.join(BASE_DIR, ...)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
 
+SECRET_KEY = "django-insecure-0yhp3zy6u^!*62_*eo(=1-x%=jhgc19(zptvy9(tv)g2i_lom*"
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['192.168.95.101','127.0.0.1','192.168.95.112','192.168.84.101','af33-103-211-39-22.ngrok-free.app']
+CORS_ALLOWED_ORIGINS = [
+    "https://aa5c-103-211-39-22.ngrok-free.app",
+    
+    # other trusted origins
+]
 
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://aa5c-103-211-39-22.ngrok-free.app",
+    "https://092a-103-211-39-22.ngrok-free.app",
+    "https://af33-103-211-39-22.ngrok-free.app"]
 # Application definition
 
 INSTALLED_APPS = [
+    
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -118,3 +128,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/3.0/howto/static-files/
 
 STATIC_URL = '/static/'
+MEDIA_ROOT = os.path.join(BASE_DIR / "media")
+MEDIA_URL = '/media/'
+TIME_ZONE = 'Asia/Kolkata'
+USE_TZ = True

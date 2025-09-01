@@ -1,0 +1,136 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MoM Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2e2e2e; /* Ash black color background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #f1f1f1; /* Light text color for contrast */
+        }
+
+        .container {
+            background-color: #3a3a3a; /* Slightly lighter ash black for the container */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .file-input {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #555555;
+            border-radius: 4px;
+            width: 100%;
+            background-color: #2e2e2e;
+            color: #f1f1f1;
+        }
+
+        .file-input::file-selector-button {
+            background-color: #555555;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            color: #f1f1f1;
+            cursor: pointer;
+        }
+
+        .file-input::file-selector-button:hover {
+            background-color: #777777;
+        }
+
+        .upload-button {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .upload-button:hover {
+            background-color: #0089ff;
+        }
+
+        .loading-spinner {
+            display: none; /* Hidden by default */
+            margin-top: 20px;
+        }
+
+        .loading-spinner img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .download-link {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .download-link:hover {
+            text-decoration: underline;
+        }
+        
+        .dashboard-button {
+            background-color: #0089ff;
+            color: #ffffff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .dashboard-button:hover {
+            background-color: #0089ff;
+        }
+    </style>
+</head>
+<body>
+    {% load static %}
+    <div class="container">
+        <h2>Upload a File</h2>
+        <form id="upload-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="file" class="file-input" accept=".mp3,.m4a,.wav">
+            <button type="submit" class="upload-button">Upload</button>
+        </form>
+        <div class="loading-spinner" id="loading-spinner">
+            <img src="https://icons8.com/preloaders/preloaders/1487/%E2%80%8B%E2%80%8BIphone-spinner-1.gif" alt="Loading...">
+            
+        </div>
+        {% if pdf_url %}
+            <p>Your file has been processed. <a href="{% url 'download_docx' pdf_url %}" class="download-link">Download DOCX</a></p>
+        {% endif %}
+        {% if text_file_url %}
+        <p>Your transcription text file is available <a href="{% url 'download_txt' text_file_url %}"  class="download-link">Download TXT</a>.</p>
+        {% endif %}
+        <a href="{% url 'dashboard' %}" class="dashboard-button">Go to Dashboard</a>
+    </div>
+    <script>
+        document.getElementById('upload-form').addEventListener('submit', function() {
+            document.querySelector('.upload-button').disabled = true;
+            document.getElementById('loading-spinner').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
