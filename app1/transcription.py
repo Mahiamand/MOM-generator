@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 from docx import Document
 
 def transcribe(path):
-    url = "https://speech.vitelglobal.com/api/speech-to-text/"
+    url = "https://speech.com/api/speech-to-text/"
     files = [("audio_file", (path, open(path, "rb"), "audio/mpeg"))]
     result = requests.request("POST", url, files=files, verify=False, timeout=3600)
     result = result.text
